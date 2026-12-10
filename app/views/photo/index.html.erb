@@ -1,0 +1,42 @@
+
+<h1>Unsplash Photo Gallery</h1>
+
+<%= form_with url: photo_index_path, method: :get do |form| %>
+  <div>
+    <%= form.label :collection_id, "Unsplash Collection ID" %>
+    <%= form.text_field :collection_id,
+                        value: @collection_id,
+                        placeholder: "Enter a collection ID" %>
+    <%= form.submit "Find Photos" %>
+  </div>
+<% end %>
+
+<% if @error_message.present? %>
+  <p><%= @error_message %></p>
+<% end %>
+
+<% if @photos.any? %>
+  <h2>Collection Photos</h2>
+
+  <div class="photo-gallery">
+    <% @photos.each do |photo| %>
+      <div class="photo-card">
+        <%= image_tag photo.dig("urls", "small"),
+                      alt: photo["alt_description"] || "Unsplash photo" %>
+
+        <p>
+          Photo by
+          <%= link_to photo.dig("user", "name"),
+                      photo.dig("user", "links", "html"),
+                      target: "_blank",
+                      rel: "noopener" %>
+          on
+          <%= link_to "Unsplash",
+                      "https://unsplash.com/?utm_source=odin_photo_gallery&utm_medium=referral",
+                      target: "_blank",
+                      rel: "noopener" %>
+        </p>
+      </div>
+    <% end %>
+  </div>
+<% end %>
